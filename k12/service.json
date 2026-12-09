@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "service_id": "hello",
+  "runtime": {
+    "profile": "node-22",
+    "command": ["node", "--experimental-sqlite", "server.cjs"],
+    "port": 8080,
+    "memory_mib": 128,
+    "cpu": 1,
+    "pids": 32,
+    "max_body_kib": 64
+  },
+  "data": {"kind": "sqlite", "quota_mib": 32},
+  "restore_check": {"max_age_hours": 24, "tables": {"visits": {"min_rows": 1}}},
+  "health": {"path": "/healthz", "version_path": "/version"},
+  "read": {"logs": false, "metrics": false},
+  "domains": [{"kind": "sub", "name": "hello.kimimrom.com"}]
+}

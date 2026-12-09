@@ -1,0 +1,5 @@
+{
+  "tests": [["node", "--experimental-sqlite", "--test", "test_hello.cjs"]],
+  "locks": ["package-lock.json"],
+  "migration_check": ["node", "--experimental-sqlite", "--test", "--test-name-pattern=S0", "test_hello.cjs"]
+}
